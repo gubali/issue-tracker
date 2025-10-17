@@ -1,0 +1,14 @@
+<mat-form-field style="width: 100%">
+  <mat-label>Search</mat-label>
+  <input matInput [formControl]="searchCtrl" />
+</mat-form-field>
+
+<mat-form-field style="width: 100%; margin-top: 8px">
+  <mat-label>Status</mat-label>
+  <mat-select [formControl]="statusCtrl">
+    <mat-option value="">All</mat-option>
+    <mat-option value="open">Open</mat-option>
+    <mat-option value="in-progress">In Progress</mat-option>
+    <mat-option value="done">Done</mat-option>
+  </mat-select>
+</mat-form-field>

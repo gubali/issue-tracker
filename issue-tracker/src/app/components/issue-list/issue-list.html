@@ -1,0 +1,29 @@
+<div>
+  <app-issue-form></app-issue-form>
+
+  <div style="margin: 10px 0">
+    <input
+      placeholder="Search"
+      [(ngModel)]="searchText"
+      (ngModelChange)="search$.next($event)"
+    />
+    <select
+      [(ngModel)]="selectedStatus"
+      (ngModelChange)="statusFilter$.next($event)"
+    >
+      <option value="">All</option>
+      <option *ngFor="let status of statuses" [value]="status">
+        {{status}}
+      </option>
+    </select>
+  </div>
+
+  <app-loading *ngIf="loading$ | async"></app-loading>
+  <div *ngIf="error$ | async as error" style="color: red">Error: {{error}}</div>
+
+  <ul>
+    <li *ngFor="let issue of filteredIssues$ | async">
+      <app-issue-item [issue]="issue"></app-issue-item>
+    </li>
+  </ul>
+</div>
